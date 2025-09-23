@@ -4,6 +4,8 @@ import (
 	"gin_me/internal/app/dto"
 	"gin_me/internal/app/models"
 	"gin_me/pkg/utils"
+
+	"gorm.io/gorm"
 )
 
 type CategoryRepository interface {
@@ -19,7 +21,7 @@ type categoryRepository struct {
 	*BaseRepository
 }
 
-func NewCategoryRepository() CategoryRepository {
+func NewCategoryRepository(*gorm.DB) CategoryRepository {
 	return &categoryRepository{
 		BaseRepository: NewBaseRepository(utils.GetDB()),
 	}

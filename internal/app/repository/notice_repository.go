@@ -5,6 +5,8 @@ import (
 	"gin_me/internal/app/models"
 	"gin_me/pkg/utils"
 	"time"
+
+	"gorm.io/gorm"
 )
 
 type NoticeRepository interface {
@@ -20,7 +22,7 @@ type noticeRepository struct {
 	*BaseRepository
 }
 
-func NewNoticeRepository() NoticeRepository {
+func NewNoticeRepository(*gorm.DB) NoticeRepository {
 	return &noticeRepository{
 		BaseRepository: NewBaseRepository(utils.GetDB()),
 	}

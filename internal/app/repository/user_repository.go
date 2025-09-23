@@ -2,6 +2,8 @@ package repository
 
 import (
 	"gin_me/internal/app/models"
+
+	"gorm.io/gorm"
 )
 
 type UserRepository interface {
@@ -22,7 +24,7 @@ type userRepository struct {
 }
 
 // NewUserRepository creates a new user repository instance
-func NewUserRepository() UserRepository {
+func NewUserRepository(*gorm.DB) UserRepository {
 	return &userRepository{
 		BaseRepository: NewBaseRepository(nil),
 	}

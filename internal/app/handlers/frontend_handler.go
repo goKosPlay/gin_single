@@ -14,7 +14,7 @@ type FrontendHandler struct {
 }
 
 // NewFrontendHandler creates a new frontend handler instance
-func NewFrontendHandler(userService service2.UserService, homeDataService service2.HomeDataService) *FrontendHandler {
+func NewFrontendHandler(userService service2.UserService, homeDataService service2.HomeDataService, service service2.AdvertisementService, categoryService service2.CategoryService, contactService service2.ContactService, noticeService service2.NoticeService, backgroundService service2.BackgroundService) *FrontendHandler {
 	return &FrontendHandler{
 		userService:     userService,
 		homeDataService: homeDataService,

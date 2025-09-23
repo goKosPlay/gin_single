@@ -14,7 +14,7 @@ type BackendHandler struct {
 }
 
 // NewBackendHandler creates a new backend handler instance
-func NewBackendHandler(userService service.UserService) *BackendHandler {
+func NewBackendHandler(userService service.UserService, dataService service.HomeDataService, advertisementService service.AdvertisementService, categoryService service.CategoryService, contactService service.ContactService, noticeService service.NoticeService, backgroundService service.BackgroundService) *BackendHandler {
 	return &BackendHandler{
 		userService: userService,
 	}

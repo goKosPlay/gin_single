@@ -4,6 +4,8 @@ import (
 	"gin_me/internal/app/dto"
 	"gin_me/internal/app/models"
 	"gin_me/pkg/utils"
+
+	"gorm.io/gorm"
 )
 
 type ContactRepository interface {
@@ -19,7 +21,7 @@ type contactRepository struct {
 	*BaseRepository
 }
 
-func NewContactRepository() ContactRepository {
+func NewContactRepository(*gorm.DB) ContactRepository {
 	return &contactRepository{
 		BaseRepository: NewBaseRepository(utils.GetDB()),
 	}

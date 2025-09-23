@@ -18,6 +18,8 @@ type Config struct {
 	Logging  LoggingConfig
 	Security SecurityConfig
 	SSL      SSLConfig
+	Email    EmailConfig
+	SMS      SMSConfig
 }
 
 type AppConfig struct {
@@ -60,6 +62,27 @@ type SSLConfig struct {
 	Enabled  bool
 	CertPath string
 	KeyPath  string
+}
+
+type EmailConfig struct {
+	Enabled  bool
+	Host     string
+	Port     int
+	Username string
+	Password string
+	From     string
+	FromName string
+	UseTLS   bool
+	UseSSL   bool
+}
+
+type SMSConfig struct {
+	Enabled    bool
+	Provider   string
+	APIKey     string
+	APISecret  string
+	FromNumber string
+	TestMode   bool
 }
 
 var GlobalConfig *Config
@@ -118,6 +141,25 @@ func LoadConfig() {
 			Enabled:  getBoolEnv("SSL_ENABLED", false),
 			CertPath: getEnv("SSL_CERT_PATH", ""),
 			KeyPath:  getEnv("SSL_KEY_PATH", ""),
+		},
+		Email: EmailConfig{
+			Enabled:  getBoolEnv("EMAIL_ENABLED", false),
+			Host:     getEnv("EMAIL_HOST", "smtp.gmail.com"),
+			Port:     getIntEnv("EMAIL_PORT", 587),
+			Username: getEnv("EMAIL_USERNAME", ""),
+			Password: getEnv("EMAIL_PASSWORD", ""),
+			From:     getEnv("EMAIL_FROM", ""),
+			FromName: getEnv("EMAIL_FROM_NAME", "Gin App"),
+			UseTLS:   getBoolEnv("EMAIL_USE_TLS", true),
+			UseSSL:   getBoolEnv("EMAIL_USE_SSL", false),
+		},
+		SMS: SMSConfig{
+			Enabled:    getBoolEnv("SMS_ENABLED", false),
+			Provider:   getEnv("SMS_PROVIDER", "twilio"),
+			APIKey:     getEnv("SMS_API_KEY", ""),
+			APISecret:  getEnv("SMS_API_SECRET", ""),
+			FromNumber: getEnv("SMS_FROM_NUMBER", ""),
+			TestMode:   getBoolEnv("SMS_TEST_MODE", true),
 		},
 	}
 }

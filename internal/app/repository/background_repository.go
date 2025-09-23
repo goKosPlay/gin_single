@@ -4,6 +4,8 @@ import (
 	"gin_me/internal/app/dto"
 	"gin_me/internal/app/models"
 	"gin_me/pkg/utils"
+
+	"gorm.io/gorm"
 )
 
 type BackgroundRepository interface {
@@ -16,7 +18,7 @@ type backgroundRepository struct {
 	*BaseRepository
 }
 
-func NewBackgroundRepository() BackgroundRepository {
+func NewBackgroundRepository(*gorm.DB) BackgroundRepository {
 	return &backgroundRepository{
 		BaseRepository: NewBaseRepository(utils.GetDB()),
 	}

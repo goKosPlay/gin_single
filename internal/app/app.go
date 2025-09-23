@@ -7,7 +7,7 @@ import (
 	repository2 "gin_me/internal/app/repository"
 	routers2 "gin_me/internal/app/routers"
 	service2 "gin_me/internal/app/service"
-	"gin_me/pkg/utils"
+	utils2 "gin_me/pkg/utils"
 	"log"
 	"net/http"
 	"os"
@@ -40,11 +40,11 @@ func (a *App) Initialize() error {
 	config.LoadConfig()
 
 	// Initialize database
-	if err := utils.InitDatabase(); err != nil {
+	if err := utils2.InitDatabase(); err != nil {
 		return err
 	}
 
-	if err := utils.AutoMigrate(); err != nil {
+	if err := utils2.AutoMigrate(); err != nil {
 		return err
 	}
 
@@ -109,6 +109,7 @@ func (a *App) Run() error {
 type appServices struct {
 	userService          service2.UserService
 	homeDataService      service2.HomeDataService
+	messagingService     *service2.MessagingService
 	backendHandler       *handlers2.BackendHandler
 	frontendHandler      *handlers2.FrontendHandler
 	advertisementHandler *handlers2.AdvertisementHandler
@@ -120,47 +121,52 @@ type appServices struct {
 
 // initializeServices initializes all services and handlers
 func (a *App) initializeServices() (*appServices, error) {
-	// Initialize repositories
-	userRepo := repository2.NewUserRepository()
-
 	// Initialize repository factory
 	repoFactory := repository2.NewRepositoryFactory()
 
 	// Initialize services
-	userService := service2.NewUserService(userRepo)
+	userService := service2.NewUserService(repoFactory.GetUserRepository())
 	homeDataService := service2.NewHomeDataService(repoFactory)
+	advertisementService := service2.NewAdvertisementService(repoFactory.GetAdvertisementRepository())
+	categoryService := service2.NewCategoryService(repoFactory.GetCategoryRepository())
+	contactService := service2.NewContactService(repoFactory.GetContactRepository())
+	noticeService := service2.NewNoticeService(repoFactory.GetNoticeRepository())
+	backgroundService := service2.NewBackgroundService(repoFactory.GetBackgroundRepository())
 
-	// Initialize advertisement service and repository
-	adRepo := repository2.NewAdvertisementRepository()
-	advertisementService := service2.NewAdvertisementService(adRepo)
-
-	// Initialize category service and repository
-	categoryRepo := repository2.NewCategoryRepository()
-	categoryService := service2.NewCategoryService(categoryRepo)
-
-	// Initialize contact service and repository
-	contactRepo := repository2.NewContactRepository()
-	contactService := service2.NewContactService(contactRepo)
-
-	// Initialize notice service and repository
-	noticeRepo := repository2.NewNoticeRepository()
-	noticeService := service2.NewNoticeService(noticeRepo)
-
-	// Initialize background service and repository
-	backgroundRepo := repository2.NewBackgroundRepository()
-	backgroundService := service2.NewBackgroundService(backgroundRepo)
+	// Initialize messaging service
+	messagingService := service2.NewMessagingService(config.GlobalConfig)
 
 	// Initialize handlers
-	backendHandler := handlers2.NewBackendHandler(userService)
-	frontendHandler := handlers2.NewFrontendHandler(userService, homeDataService)
+	backendHandler := handlers2.NewBackendHandler(
+		userService,
+		homeDataService,
+		advertisementService,
+		categoryService,
+		contactService,
+		noticeService,
+		backgroundService,
+	)
+
+	frontendHandler := handlers2.NewFrontendHandler(
+		userService,
+		homeDataService,
+		advertisementService,
+		categoryService,
+		contactService,
+		noticeService,
+		backgroundService,
+	)
+
 	advertisementHandler := handlers2.NewAdvertisementHandler(advertisementService)
 	categoryHandler := handlers2.NewCategoryHandler(categoryService)
 	contactHandler := handlers2.NewContactHandler(contactService)
 	noticeHandler := handlers2.NewNoticeHandler(noticeService)
 	backgroundHandler := handlers2.NewBackgroundHandler(backgroundService)
+
 	return &appServices{
 		userService:          userService,
 		homeDataService:      homeDataService,
+		messagingService:     messagingService,
 		backendHandler:       backendHandler,
 		frontendHandler:      frontendHandler,
 		advertisementHandler: advertisementHandler,

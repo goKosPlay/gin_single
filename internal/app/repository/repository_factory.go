@@ -17,7 +17,7 @@ func NewRepositoryFactory() *RepositoryFactory {
 
 	// Initialize all repositories with the shared base repository
 	return &RepositoryFactory{
-		UserRepository:    NewUserRepository(),
+		UserRepository:    NewUserRepository(nil),
 		AdvertisementRepo: &advertisementRepository{baseRepo},
 		CategoryRepo:      &categoryRepository{baseRepo},
 		ContactRepo:       &contactRepository{baseRepo},

@@ -5,6 +5,8 @@ import (
 	"gin_me/internal/app/models"
 	"gin_me/pkg/utils"
 	"time"
+
+	"gorm.io/gorm"
 )
 
 type AdvertisementRepository interface {
@@ -21,7 +23,7 @@ type advertisementRepository struct {
 	*BaseRepository
 }
 
-func NewAdvertisementRepository() AdvertisementRepository {
+func NewAdvertisementRepository(*gorm.DB) AdvertisementRepository {
 	return &advertisementRepository{
 		BaseRepository: NewBaseRepository(utils.GetDB()),
 	}
