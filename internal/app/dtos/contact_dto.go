@@ -1,4 +1,4 @@
-package dto
+package dtos
 
 // Contact DTOs
 type CreateContactRequest struct {

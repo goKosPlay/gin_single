@@ -22,7 +22,7 @@ func NewContactHandler(contactService service.ContactService) *ContactHandler {
 
 // GetAllContacts retrieves all contacts with pagination (admin only)
 func (h *ContactHandler) GetAllContacts(c *gin.Context) {
-	var req dto.ContactListRequest
+	var req dtos.ContactListRequest
 	if err := c.ShouldBindQuery(&req); err != nil {
 		utils2.BadRequest(c, "Invalid query parameters", err.Error())
 		return
@@ -65,7 +65,7 @@ func (h *ContactHandler) GetContactByID(c *gin.Context) {
 
 // CreateContact creates a new contact (admin only)
 func (h *ContactHandler) CreateContact(c *gin.Context) {
-	var req dto.CreateContactRequest
+	var req dtos.CreateContactRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return
@@ -89,7 +89,7 @@ func (h *ContactHandler) UpdateContact(c *gin.Context) {
 		return
 	}
 
-	var req dto.UpdateContactRequest
+	var req dtos.UpdateContactRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return

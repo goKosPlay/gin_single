@@ -31,7 +31,7 @@ func (h *BackgroundHandler) GetBackground(c *gin.Context) {
 
 // GetAllBackgrounds retrieves all backgrounds with pagination (admin only)
 func (h *BackgroundHandler) GetAllBackgrounds(c *gin.Context) {
-	var req dto.BackgroundListRequest
+	var req dtos.BackgroundListRequest
 	if err := c.ShouldBindQuery(&req); err != nil {
 		utils2.BadRequest(c, "Invalid query parameters", err.Error())
 		return
@@ -56,7 +56,7 @@ func (h *BackgroundHandler) GetAllBackgrounds(c *gin.Context) {
 
 // UpdateBackground updates the background settings (admin only)
 func (h *BackgroundHandler) UpdateBackground(c *gin.Context) {
-	var req dto.UpdateBackgroundRequest
+	var req dtos.UpdateBackgroundRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return

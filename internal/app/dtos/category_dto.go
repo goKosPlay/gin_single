@@ -1,4 +1,4 @@
-package dto
+package dtos
 
 // Category DTOs
 type CreateCategoryRequest struct {

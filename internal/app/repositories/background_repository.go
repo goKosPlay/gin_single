@@ -1,7 +1,7 @@
-package repository
+package repositories
 
 import (
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
 	"gin_me/pkg/utils"
 
@@ -10,7 +10,7 @@ import (
 
 type BackgroundRepository interface {
 	GetBackground() (*models.Background, error)
-	GetAllBackgrounds(req *dto.BackgroundListRequest) ([]models.Background, int64, error)
+	GetAllBackgrounds(req *dtos.BackgroundListRequest) ([]models.Background, int64, error)
 	UpdateBackground(background *models.Background) error
 }
 
@@ -45,7 +45,7 @@ func (r *backgroundRepository) GetBackground() (*models.Background, error) {
 	return &background, nil
 }
 
-func (r *backgroundRepository) GetAllBackgrounds(req *dto.BackgroundListRequest) ([]models.Background, int64, error) {
+func (r *backgroundRepository) GetAllBackgrounds(req *dtos.BackgroundListRequest) ([]models.Background, int64, error) {
 	var backgrounds []models.Background
 	var total int64
 

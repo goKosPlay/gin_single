@@ -21,7 +21,7 @@ func NewNoticeHandler(noticeService service.NoticeService) *NoticeHandler {
 
 // GetAllNotices retrieves all notices with pagination (admin only)
 func (h *NoticeHandler) GetAllNotices(c *gin.Context) {
-	var req dto.NoticeListRequest
+	var req dtos.NoticeListRequest
 	if err := c.ShouldBindQuery(&req); err != nil {
 		utils2.BadRequest(c, "Invalid query parameters", err.Error())
 		return
@@ -64,7 +64,7 @@ func (h *NoticeHandler) GetNoticeByID(c *gin.Context) {
 
 // CreateNotice creates a new notice (admin only)
 func (h *NoticeHandler) CreateNotice(c *gin.Context) {
-	var req dto.CreateNoticeRequest
+	var req dtos.CreateNoticeRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return
@@ -88,7 +88,7 @@ func (h *NoticeHandler) UpdateNotice(c *gin.Context) {
 		return
 	}
 
-	var req dto.UpdateNoticeRequest
+	var req dtos.UpdateNoticeRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return

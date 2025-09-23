@@ -1,7 +1,7 @@
-package repository
+package repositories
 
 import (
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
 	"gin_me/pkg/utils"
 	"time"
@@ -12,7 +12,7 @@ import (
 type AdvertisementRepository interface {
 	GetActiveAdvertisements() ([]models.Advertisement, error)
 	GetAdvertisementsByType(advType string) ([]models.Advertisement, error)
-	GetAllAdvertisements(req *dto.AdvertisementListRequest) ([]models.Advertisement, int64, error)
+	GetAllAdvertisements(req *dtos.AdvertisementListRequest) ([]models.Advertisement, int64, error)
 	GetAdvertisementByID(id uint) (*models.Advertisement, error)
 	CreateAdvertisement(advertisement *models.Advertisement) error
 	UpdateAdvertisement(id uint, advertisement *models.Advertisement) error
@@ -51,7 +51,7 @@ func (r *advertisementRepository) GetAdvertisementsByType(advType string) ([]mod
 	return advertisements, err
 }
 
-func (r *advertisementRepository) GetAllAdvertisements(req *dto.AdvertisementListRequest) ([]models.Advertisement, int64, error) {
+func (r *advertisementRepository) GetAllAdvertisements(req *dtos.AdvertisementListRequest) ([]models.Advertisement, int64, error) {
 	var advertisements []models.Advertisement
 	var total int64
 

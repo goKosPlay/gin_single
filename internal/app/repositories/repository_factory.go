@@ -1,4 +1,4 @@
-package repository
+package repositories
 
 // RepositoryFactory provides access to all repositories
 type RepositoryFactory struct {

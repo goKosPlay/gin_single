@@ -1,7 +1,7 @@
-package repository
+package repositories
 
 import (
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
 	"gin_me/pkg/utils"
 
@@ -10,7 +10,7 @@ import (
 
 type CategoryRepository interface {
 	GetActiveCategories() ([]models.Category, error)
-	GetAllCategories(req *dto.CategoryListRequest) ([]models.Category, int64, error)
+	GetAllCategories(req *dtos.CategoryListRequest) ([]models.Category, int64, error)
 	GetCategoryByID(id uint) (*models.Category, error)
 	CreateCategory(category *models.Category) error
 	UpdateCategory(id uint, category *models.Category) error
@@ -33,7 +33,7 @@ func (r *categoryRepository) GetActiveCategories() ([]models.Category, error) {
 	return categories, err
 }
 
-func (r *categoryRepository) GetAllCategories(req *dto.CategoryListRequest) ([]models.Category, int64, error) {
+func (r *categoryRepository) GetAllCategories(req *dtos.CategoryListRequest) ([]models.Category, int64, error) {
 	var categories []models.Category
 	var total int64
 

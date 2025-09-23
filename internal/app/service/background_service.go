@@ -1,22 +1,22 @@
 package service
 
 import (
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
-	"gin_me/internal/app/repository"
+	"gin_me/internal/app/repositories"
 )
 
 type BackgroundService interface {
 	GetBackground() (*models.Background, error)
-	GetAllBackgrounds(req *dto.BackgroundListRequest) ([]models.Background, int64, error)
-	UpdateBackground(req *dto.UpdateBackgroundRequest) (*models.Background, error)
+	GetAllBackgrounds(req *dtos.BackgroundListRequest) ([]models.Background, int64, error)
+	UpdateBackground(req *dtos.UpdateBackgroundRequest) (*models.Background, error)
 }
 
 type backgroundService struct {
-	backgroundRepo repository.BackgroundRepository
+	backgroundRepo repositories.BackgroundRepository
 }
 
-func NewBackgroundService(backgroundRepo repository.BackgroundRepository) BackgroundService {
+func NewBackgroundService(backgroundRepo repositories.BackgroundRepository) BackgroundService {
 	return &backgroundService{
 		backgroundRepo: backgroundRepo,
 	}
@@ -26,11 +26,11 @@ func (s *backgroundService) GetBackground() (*models.Background, error) {
 	return s.backgroundRepo.GetBackground()
 }
 
-func (s *backgroundService) GetAllBackgrounds(req *dto.BackgroundListRequest) ([]models.Background, int64, error) {
+func (s *backgroundService) GetAllBackgrounds(req *dtos.BackgroundListRequest) ([]models.Background, int64, error) {
 	return s.backgroundRepo.GetAllBackgrounds(req)
 }
 
-func (s *backgroundService) UpdateBackground(req *dto.UpdateBackgroundRequest) (*models.Background, error) {
+func (s *backgroundService) UpdateBackground(req *dtos.UpdateBackgroundRequest) (*models.Background, error) {
 	updateData := &models.Background{
 		LeftBackground:  req.LeftBackground,
 		RightBackground: req.RightBackground,

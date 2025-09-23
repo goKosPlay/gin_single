@@ -21,7 +21,7 @@ func NewAdvertisementHandler(advertisementService service.AdvertisementService) 
 
 // GetAllAdvertisements retrieves all advertisements with pagination (admin only)
 func (h *AdvertisementHandler) GetAllAdvertisements(c *gin.Context) {
-	var req dto.AdvertisementListRequest
+	var req dtos.AdvertisementListRequest
 	if err := c.ShouldBindQuery(&req); err != nil {
 		utils2.BadRequest(c, "Invalid query parameters", err.Error())
 		return
@@ -64,7 +64,7 @@ func (h *AdvertisementHandler) GetAdvertisementByID(c *gin.Context) {
 
 // CreateAdvertisement creates a new advertisement (admin only)
 func (h *AdvertisementHandler) CreateAdvertisement(c *gin.Context) {
-	var req dto.CreateAdvertisementRequest
+	var req dtos.CreateAdvertisementRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return
@@ -88,7 +88,7 @@ func (h *AdvertisementHandler) UpdateAdvertisement(c *gin.Context) {
 		return
 	}
 
-	var req dto.UpdateAdvertisementRequest
+	var req dtos.UpdateAdvertisementRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return

@@ -1,28 +1,28 @@
 package service
 
 import (
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
-	"gin_me/internal/app/repository"
+	"gin_me/internal/app/repositories"
 )
 
 type HomeDataService interface {
-	GetHomeData() (*dto.HomeResponse, error)
+	GetHomeData() (*dtos.HomeResponse, error)
 }
 
 type homeDataService struct {
-	repoFactory *repository.RepositoryFactory
+	repoFactory *repositories.RepositoryFactory
 }
 
 // NewHomeDataService creates a new instance of HomeDataService with the provided repository factory
-func NewHomeDataService(repoFactory *repository.RepositoryFactory) HomeDataService {
+func NewHomeDataService(repoFactory *repositories.RepositoryFactory) HomeDataService {
 	return &homeDataService{
 		repoFactory: repoFactory,
 	}
 }
 
 // GetHomeData aggregates all home page data
-func (s *homeDataService) GetHomeData() (*dto.HomeResponse, error) {
+func (s *homeDataService) GetHomeData() (*dtos.HomeResponse, error) {
 	// Get all active advertisements and group by type
 	advertisements, err := s.repoFactory.GetAdvertisementRepository().GetActiveAdvertisements()
 	if err != nil {
@@ -56,7 +56,7 @@ func (s *homeDataService) GetHomeData() (*dto.HomeResponse, error) {
 		return nil, err
 	}
 
-	response := &dto.HomeResponse{
+	response := &dtos.HomeResponse{
 		Advs:       advGroups,
 		Categories: categories,
 		Contacts:   contacts,

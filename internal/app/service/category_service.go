@@ -2,31 +2,31 @@ package service
 
 import (
 	"errors"
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
-	"gin_me/internal/app/repository"
+	"gin_me/internal/app/repositories"
 	"gin_me/pkg/utils"
 )
 
 type CategoryService interface {
-	GetAllCategories(req *dto.CategoryListRequest) ([]models.Category, int64, error)
+	GetAllCategories(req *dtos.CategoryListRequest) ([]models.Category, int64, error)
 	GetCategoryByID(id uint) (*models.Category, error)
-	CreateCategory(req *dto.CreateCategoryRequest) (*models.Category, error)
-	UpdateCategory(id uint, req *dto.UpdateCategoryRequest) (*models.Category, error)
+	CreateCategory(req *dtos.CreateCategoryRequest) (*models.Category, error)
+	UpdateCategory(id uint, req *dtos.UpdateCategoryRequest) (*models.Category, error)
 	DeleteCategory(id uint) error
 }
 
 type categoryService struct {
-	categoryRepo repository.CategoryRepository
+	categoryRepo repositories.CategoryRepository
 }
 
-func NewCategoryService(categoryRepo repository.CategoryRepository) CategoryService {
+func NewCategoryService(categoryRepo repositories.CategoryRepository) CategoryService {
 	return &categoryService{
 		categoryRepo: categoryRepo,
 	}
 }
 
-func (s *categoryService) GetAllCategories(req *dto.CategoryListRequest) ([]models.Category, int64, error) {
+func (s *categoryService) GetAllCategories(req *dtos.CategoryListRequest) ([]models.Category, int64, error) {
 	// Apply default values and validation
 	if req.Page < 1 {
 		req.Page = utils.DefaultPage
@@ -42,7 +42,7 @@ func (s *categoryService) GetCategoryByID(id uint) (*models.Category, error) {
 	return s.categoryRepo.GetCategoryByID(id)
 }
 
-func (s *categoryService) CreateCategory(req *dto.CreateCategoryRequest) (*models.Category, error) {
+func (s *categoryService) CreateCategory(req *dtos.CreateCategoryRequest) (*models.Category, error) {
 	category := &models.Category{
 		Name: req.Name,
 		Sort: req.Sort,
@@ -56,7 +56,7 @@ func (s *categoryService) CreateCategory(req *dto.CreateCategoryRequest) (*model
 	return category, nil
 }
 
-func (s *categoryService) UpdateCategory(id uint, req *dto.UpdateCategoryRequest) (*models.Category, error) {
+func (s *categoryService) UpdateCategory(id uint, req *dtos.UpdateCategoryRequest) (*models.Category, error) {
 	_, err := s.categoryRepo.GetCategoryByID(id)
 	if err != nil {
 		return nil, errors.New("category not found")

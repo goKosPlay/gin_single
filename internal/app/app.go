@@ -3,11 +3,11 @@ package app
 import (
 	"context"
 	"fmt"
-	handlers2 "gin_me/internal/app/handlers"
-	repository2 "gin_me/internal/app/repository"
-	routers2 "gin_me/internal/app/routers"
-	service2 "gin_me/internal/app/service"
-	utils2 "gin_me/pkg/utils"
+	"gin_me/internal/app/handlers"
+	"gin_me/internal/app/repositories"
+	"gin_me/internal/app/routers"
+	"gin_me/internal/app/service"
+	"gin_me/pkg/utils"
 	"log"
 	"net/http"
 	"os"
@@ -40,11 +40,11 @@ func (a *App) Initialize() error {
 	config.LoadConfig()
 
 	// Initialize database
-	if err := utils2.InitDatabase(); err != nil {
+	if err := utils.InitDatabase(); err != nil {
 		return err
 	}
 
-	if err := utils2.AutoMigrate(); err != nil {
+	if err := utils.AutoMigrate(); err != nil {
 		return err
 	}
 
@@ -107,37 +107,37 @@ func (a *App) Run() error {
 
 // appServices holds all service and handler instances
 type appServices struct {
-	userService          service2.UserService
-	homeDataService      service2.HomeDataService
-	messagingService     *service2.MessagingService
-	backendHandler       *handlers2.BackendHandler
-	frontendHandler      *handlers2.FrontendHandler
-	advertisementHandler *handlers2.AdvertisementHandler
-	categoryHandler      *handlers2.CategoryHandler
-	contactHandler       *handlers2.ContactHandler
-	noticeHandler        *handlers2.NoticeHandler
-	backgroundHandler    *handlers2.BackgroundHandler
+	userService          service.UserService
+	homeDataService      service.HomeDataService
+	messagingService     *service.MessagingService
+	backendHandler       *handlers.BackendHandler
+	frontendHandler      *handlers.FrontendHandler
+	advertisementHandler *handlers.AdvertisementHandler
+	categoryHandler      *handlers.CategoryHandler
+	contactHandler       *handlers.ContactHandler
+	noticeHandler        *handlers.NoticeHandler
+	backgroundHandler    *handlers.BackgroundHandler
 }
 
 // initializeServices initializes all services and handlers
 func (a *App) initializeServices() (*appServices, error) {
 	// Initialize repository factory
-	repoFactory := repository2.NewRepositoryFactory()
+	repoFactory := repositories.NewRepositoryFactory()
 
 	// Initialize services
-	userService := service2.NewUserService(repoFactory.GetUserRepository())
-	homeDataService := service2.NewHomeDataService(repoFactory)
-	advertisementService := service2.NewAdvertisementService(repoFactory.GetAdvertisementRepository())
-	categoryService := service2.NewCategoryService(repoFactory.GetCategoryRepository())
-	contactService := service2.NewContactService(repoFactory.GetContactRepository())
-	noticeService := service2.NewNoticeService(repoFactory.GetNoticeRepository())
-	backgroundService := service2.NewBackgroundService(repoFactory.GetBackgroundRepository())
+	userService := service.NewUserService(repoFactory.GetUserRepository())
+	homeDataService := service.NewHomeDataService(repoFactory)
+	advertisementService := service.NewAdvertisementService(repoFactory.GetAdvertisementRepository())
+	categoryService := service.NewCategoryService(repoFactory.GetCategoryRepository())
+	contactService := service.NewContactService(repoFactory.GetContactRepository())
+	noticeService := service.NewNoticeService(repoFactory.GetNoticeRepository())
+	backgroundService := service.NewBackgroundService(repoFactory.GetBackgroundRepository())
 
 	// Initialize messaging service
-	messagingService := service2.NewMessagingService(config.GlobalConfig)
+	messagingService := service.NewMessagingService(config.GlobalConfig)
 
 	// Initialize handlers
-	backendHandler := handlers2.NewBackendHandler(
+	backendHandler := handlers.NewBackendHandler(
 		userService,
 		homeDataService,
 		advertisementService,
@@ -147,7 +147,7 @@ func (a *App) initializeServices() (*appServices, error) {
 		backgroundService,
 	)
 
-	frontendHandler := handlers2.NewFrontendHandler(
+	frontendHandler := handlers.NewFrontendHandler(
 		userService,
 		homeDataService,
 		advertisementService,
@@ -157,11 +157,11 @@ func (a *App) initializeServices() (*appServices, error) {
 		backgroundService,
 	)
 
-	advertisementHandler := handlers2.NewAdvertisementHandler(advertisementService)
-	categoryHandler := handlers2.NewCategoryHandler(categoryService)
-	contactHandler := handlers2.NewContactHandler(contactService)
-	noticeHandler := handlers2.NewNoticeHandler(noticeService)
-	backgroundHandler := handlers2.NewBackgroundHandler(backgroundService)
+	advertisementHandler := handlers.NewAdvertisementHandler(advertisementService)
+	categoryHandler := handlers.NewCategoryHandler(categoryService)
+	contactHandler := handlers.NewContactHandler(contactService)
+	noticeHandler := handlers.NewNoticeHandler(noticeService)
+	backgroundHandler := handlers.NewBackgroundHandler(backgroundService)
 
 	return &appServices{
 		userService:          userService,
@@ -182,10 +182,10 @@ func (a *App) setupRouter(services *appServices) *gin.Engine {
 	r := gin.Default()
 
 	// Setup frontend routes
-	routers2.SetupFrontendRoutes(r, services.frontendHandler)
+	routers.SetupFrontendRoutes(r, services.frontendHandler)
 
 	// Setup backend routes with JWT auth middleware
-	routers2.SetupBackendRoutes(
+	routers.SetupBackendRoutes(
 		r,
 		services.backendHandler,
 		services.advertisementHandler,
@@ -196,10 +196,10 @@ func (a *App) setupRouter(services *appServices) *gin.Engine {
 	)
 
 	// Setup frontend routes (public and protected)
-	routers2.SetupFrontendRoutes(r, services.frontendHandler)
+	routers.SetupFrontendRoutes(r, services.frontendHandler)
 
 	// Setup backend routes (admin only)
-	routers2.SetupBackendRoutes(
+	routers.SetupBackendRoutes(
 		r,
 		services.backendHandler,
 		services.advertisementHandler,

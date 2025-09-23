@@ -1,7 +1,7 @@
-package repository
+package repositories
 
 import (
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
 	"gin_me/pkg/utils"
 	"time"
@@ -11,7 +11,7 @@ import (
 
 type NoticeRepository interface {
 	GetActiveNotices() ([]models.Notice, error)
-	GetAllNotices(req *dto.NoticeListRequest) ([]models.Notice, int64, error)
+	GetAllNotices(req *dtos.NoticeListRequest) ([]models.Notice, int64, error)
 	GetNoticeByID(id uint) (*models.Notice, error)
 	CreateNotice(notice *models.Notice) error
 	UpdateNotice(id uint, notice *models.Notice) error
@@ -39,7 +39,7 @@ func (r *noticeRepository) GetActiveNotices() ([]models.Notice, error) {
 	return notices, err
 }
 
-func (r *noticeRepository) GetAllNotices(req *dto.NoticeListRequest) ([]models.Notice, int64, error) {
+func (r *noticeRepository) GetAllNotices(req *dtos.NoticeListRequest) ([]models.Notice, int64, error) {
 	var notices []models.Notice
 	var total int64
 

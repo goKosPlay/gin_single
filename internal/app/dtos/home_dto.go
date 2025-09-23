@@ -1,4 +1,4 @@
-package dto
+package dtos
 
 import (
 	models2 "gin_me/internal/app/models"

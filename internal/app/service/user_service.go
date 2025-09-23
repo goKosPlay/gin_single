@@ -2,9 +2,9 @@ package service
 
 import (
 	"errors"
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
-	"gin_me/internal/app/repository"
+	"gin_me/internal/app/repositories"
 	utils2 "gin_me/pkg/utils"
 
 	"golang.org/x/crypto/bcrypt"
@@ -12,29 +12,29 @@ import (
 )
 
 type UserService interface {
-	Register(req *dto.RegisterRequest) (*dto.UserResponse, error)
-	Login(req *dto.LoginRequest) (*dto.LoginResponse, error)
-	GetUserByID(id uint) (*dto.UserResponse, error)
-	UpdateUser(id uint, req *dto.UpdateUserRequest) (*dto.UserResponse, error)
-	ChangePassword(id uint, req *dto.ChangePasswordRequest) error
+	Register(req *dtos.RegisterRequest) (*dtos.UserResponse, error)
+	Login(req *dtos.LoginRequest) (*dtos.LoginResponse, error)
+	GetUserByID(id uint) (*dtos.UserResponse, error)
+	UpdateUser(id uint, req *dtos.UpdateUserRequest) (*dtos.UserResponse, error)
+	ChangePassword(id uint, req *dtos.ChangePasswordRequest) error
 	DeleteUser(id uint) error
-	GetAllUsers(page, limit int) ([]dto.UserResponse, int64, error)
-	GetAllUsersWithFilters(req *dto.UserListRequest) ([]dto.UserResponse, int64, error)
+	GetAllUsers(page, limit int) ([]dtos.UserResponse, int64, error)
+	GetAllUsersWithFilters(req *dtos.UserListRequest) ([]dtos.UserResponse, int64, error)
 }
 
 type userService struct {
-	userRepo repository.UserRepository
+	userRepo repositories.UserRepository
 }
 
 // NewUserService creates a new user my-service instance
-func NewUserService(userRepo repository.UserRepository) UserService {
+func NewUserService(userRepo repositories.UserRepository) UserService {
 	return &userService{
 		userRepo: userRepo,
 	}
 }
 
 // Register creates a new user account
-func (s *userService) Register(req *dto.RegisterRequest) (*dto.UserResponse, error) {
+func (s *userService) Register(req *dtos.RegisterRequest) (*dtos.UserResponse, error) {
 	// Check if user already exists by email
 	if _, err := s.userRepo.GetByEmail(req.Email); err == nil {
 		return nil, errors.New("user with this email already exists")
@@ -68,7 +68,7 @@ func (s *userService) Register(req *dto.RegisterRequest) (*dto.UserResponse, err
 }
 
 // Login authenticates a user and returns a JWT token
-func (s *userService) Login(req *dto.LoginRequest) (*dto.LoginResponse, error) {
+func (s *userService) Login(req *dtos.LoginRequest) (*dtos.LoginResponse, error) {
 	// Get user by email
 	user, err := s.userRepo.GetByEmail(req.Email)
 	if err != nil {
@@ -94,14 +94,14 @@ func (s *userService) Login(req *dto.LoginRequest) (*dto.LoginResponse, error) {
 		return nil, errors.New("failed to generate token")
 	}
 
-	return &dto.LoginResponse{
+	return &dtos.LoginResponse{
 		Token: token,
 		User:  *s.modelToResponse(user),
 	}, nil
 }
 
 // GetUserByID retrieves a user by ID
-func (s *userService) GetUserByID(id uint) (*dto.UserResponse, error) {
+func (s *userService) GetUserByID(id uint) (*dtos.UserResponse, error) {
 	user, err := s.userRepo.GetByID(id)
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -114,7 +114,7 @@ func (s *userService) GetUserByID(id uint) (*dto.UserResponse, error) {
 }
 
 // UpdateUser updates user information
-func (s *userService) UpdateUser(id uint, req *dto.UpdateUserRequest) (*dto.UserResponse, error) {
+func (s *userService) UpdateUser(id uint, req *dtos.UpdateUserRequest) (*dtos.UserResponse, error) {
 	user, err := s.userRepo.GetByID(id)
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -156,7 +156,7 @@ func (s *userService) UpdateUser(id uint, req *dto.UpdateUserRequest) (*dto.User
 }
 
 // ChangePassword changes user password
-func (s *userService) ChangePassword(id uint, req *dto.ChangePasswordRequest) error {
+func (s *userService) ChangePassword(id uint, req *dtos.ChangePasswordRequest) error {
 	user, err := s.userRepo.GetByID(id)
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -202,7 +202,7 @@ func (s *userService) DeleteUser(id uint) error {
 
 // GetAllUsers retrieves all users with pagination
 // Deprecated: Use GetAllUsersWithFilters instead for better pagination support
-func (s *userService) GetAllUsers(page, limit int) ([]dto.UserResponse, int64, error) {
+func (s *userService) GetAllUsers(page, limit int) ([]dtos.UserResponse, int64, error) {
 	// Apply default values and validation
 	if page < 1 {
 		page = utils2.DefaultPage
@@ -224,7 +224,7 @@ func (s *userService) GetAllUsers(page, limit int) ([]dto.UserResponse, int64, e
 	}
 
 	// Convert models to response DTOs
-	var response []dto.UserResponse
+	var response []dtos.UserResponse
 	for _, user := range users {
 		response = append(response, *s.modelToResponse(&user))
 	}
@@ -233,7 +233,7 @@ func (s *userService) GetAllUsers(page, limit int) ([]dto.UserResponse, int64, e
 }
 
 // GetAllUsersWithFilters retrieves users with filters and pagination
-func (s *userService) GetAllUsersWithFilters(req *dto.UserListRequest) ([]dto.UserResponse, int64, error) {
+func (s *userService) GetAllUsersWithFilters(req *dtos.UserListRequest) ([]dtos.UserResponse, int64, error) {
 	// Apply default values and validation
 	if req.Page < 1 {
 		req.Page = utils2.DefaultPage
@@ -254,7 +254,7 @@ func (s *userService) GetAllUsersWithFilters(req *dto.UserListRequest) ([]dto.Us
 		return nil, 0, errors.New("failed to count users")
 	}
 
-	var responses []dto.UserResponse
+	var responses []dtos.UserResponse
 	for _, user := range users {
 		responses = append(responses, *s.modelToResponse(&user))
 	}
@@ -263,8 +263,8 @@ func (s *userService) GetAllUsersWithFilters(req *dto.UserListRequest) ([]dto.Us
 }
 
 // modelToResponse converts a user model to response DTO
-func (s *userService) modelToResponse(user *models.User) *dto.UserResponse {
-	return &dto.UserResponse{
+func (s *userService) modelToResponse(user *models.User) *dtos.UserResponse {
+	return &dtos.UserResponse{
 		ID:        user.ID,
 		Username:  user.Username,
 		Email:     user.Email,

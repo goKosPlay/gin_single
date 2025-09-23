@@ -1,7 +1,7 @@
-package repository
+package repositories
 
 import (
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
 	"gin_me/pkg/utils"
 
@@ -10,7 +10,7 @@ import (
 
 type ContactRepository interface {
 	GetActiveContacts() ([]models.Contact, error)
-	GetAllContacts(req *dto.ContactListRequest) ([]models.Contact, int64, error)
+	GetAllContacts(req *dtos.ContactListRequest) ([]models.Contact, int64, error)
 	GetContactByID(id uint) (*models.Contact, error)
 	CreateContact(contact *models.Contact) error
 	UpdateContact(id uint, contact *models.Contact) error
@@ -33,7 +33,7 @@ func (r *contactRepository) GetActiveContacts() ([]models.Contact, error) {
 	return contacts, err
 }
 
-func (r *contactRepository) GetAllContacts(req *dto.ContactListRequest) ([]models.Contact, int64, error) {
+func (r *contactRepository) GetAllContacts(req *dtos.ContactListRequest) ([]models.Contact, int64, error) {
 	var contacts []models.Contact
 	var total int64
 

@@ -2,31 +2,31 @@ package service
 
 import (
 	"errors"
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
-	"gin_me/internal/app/repository"
+	"gin_me/internal/app/repositories"
 	"gin_me/pkg/utils"
 )
 
 type NoticeService interface {
-	GetAllNotices(req *dto.NoticeListRequest) ([]models.Notice, int64, error)
+	GetAllNotices(req *dtos.NoticeListRequest) ([]models.Notice, int64, error)
 	GetNoticeByID(id uint) (*models.Notice, error)
-	CreateNotice(req *dto.CreateNoticeRequest) (*models.Notice, error)
-	UpdateNotice(id uint, req *dto.UpdateNoticeRequest) (*models.Notice, error)
+	CreateNotice(req *dtos.CreateNoticeRequest) (*models.Notice, error)
+	UpdateNotice(id uint, req *dtos.UpdateNoticeRequest) (*models.Notice, error)
 	DeleteNotice(id uint) error
 }
 
 type noticeService struct {
-	noticeRepo repository.NoticeRepository
+	noticeRepo repositories.NoticeRepository
 }
 
-func NewNoticeService(noticeRepo repository.NoticeRepository) NoticeService {
+func NewNoticeService(noticeRepo repositories.NoticeRepository) NoticeService {
 	return &noticeService{
 		noticeRepo: noticeRepo,
 	}
 }
 
-func (s *noticeService) GetAllNotices(req *dto.NoticeListRequest) ([]models.Notice, int64, error) {
+func (s *noticeService) GetAllNotices(req *dtos.NoticeListRequest) ([]models.Notice, int64, error) {
 	// Apply default values and validation
 	if req.Page < 1 {
 		req.Page = utils.DefaultPage
@@ -42,7 +42,7 @@ func (s *noticeService) GetNoticeByID(id uint) (*models.Notice, error) {
 	return s.noticeRepo.GetNoticeByID(id)
 }
 
-func (s *noticeService) CreateNotice(req *dto.CreateNoticeRequest) (*models.Notice, error) {
+func (s *noticeService) CreateNotice(req *dtos.CreateNoticeRequest) (*models.Notice, error) {
 	notice := &models.Notice{
 		Content:       req.Content,
 		ShowTimeBegin: req.ShowTimeBegin,
@@ -65,7 +65,7 @@ func (s *noticeService) CreateNotice(req *dto.CreateNoticeRequest) (*models.Noti
 	return notice, nil
 }
 
-func (s *noticeService) UpdateNotice(id uint, req *dto.UpdateNoticeRequest) (*models.Notice, error) {
+func (s *noticeService) UpdateNotice(id uint, req *dtos.UpdateNoticeRequest) (*models.Notice, error) {
 	_, err := s.noticeRepo.GetNoticeByID(id)
 	if err != nil {
 		return nil, errors.New("notice not found")

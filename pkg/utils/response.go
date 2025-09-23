@@ -17,7 +17,7 @@ func NewResponseUtil() *ResponseUtil {
 
 // Success sends a successful response
 func (r *ResponseUtil) Success(c *gin.Context, statusCode int, message string, data any) {
-	c.JSON(statusCode, dto.APIResponse{
+	c.JSON(statusCode, dtos.APIResponse{
 		Code:    201, // Default success code
 		Success: true,
 		Message: message,
@@ -27,7 +27,7 @@ func (r *ResponseUtil) Success(c *gin.Context, statusCode int, message string, d
 
 // SuccessWithCode sends a successful response with custom code
 func (r *ResponseUtil) SuccessWithCode(c *gin.Context, statusCode int, code int, message string, data any) {
-	c.JSON(statusCode, dto.APIResponse{
+	c.JSON(statusCode, dtos.APIResponse{
 		Code:    code,
 		Success: true,
 		Message: message,
@@ -37,7 +37,7 @@ func (r *ResponseUtil) SuccessWithCode(c *gin.Context, statusCode int, code int,
 
 // Failed sends a failed response
 func (r *ResponseUtil) Failed(c *gin.Context, statusCode int, message string, error string) {
-	c.JSON(statusCode, dto.APIResponse{
+	c.JSON(statusCode, dtos.APIResponse{
 		Code:    statusCode, // Use HTTP status code as default error code
 		Success: false,
 		Message: message,
@@ -47,7 +47,7 @@ func (r *ResponseUtil) Failed(c *gin.Context, statusCode int, message string, er
 
 // FailedWithCode sends a failed response with custom code
 func (r *ResponseUtil) FailedWithCode(c *gin.Context, statusCode int, code int, message string, error string) {
-	c.JSON(statusCode, dto.APIResponse{
+	c.JSON(statusCode, dtos.APIResponse{
 		Code:    code,
 		Success: false,
 		Message: message,
@@ -59,7 +59,7 @@ func (r *ResponseUtil) FailedWithCode(c *gin.Context, statusCode int, code int, 
 func (r *ResponseUtil) SuccessWithPagination(c *gin.Context, statusCode int, message string, data any, page, limit int, total int64) {
 	paginatedData := CreatePaginatedData(data, page, limit, total)
 
-	c.JSON(statusCode, dto.APIResponse{
+	c.JSON(statusCode, dtos.APIResponse{
 		Code:    201, // Default success code
 		Success: true,
 		Message: message,
@@ -71,7 +71,7 @@ func (r *ResponseUtil) SuccessWithPagination(c *gin.Context, statusCode int, mes
 func (r *ResponseUtil) SuccessWithPaginationAndCode(c *gin.Context, statusCode int, code int, message string, data any, page, limit int, total int64) {
 	paginatedData := CreatePaginatedData(data, page, limit, total)
 
-	c.JSON(statusCode, dto.APIResponse{
+	c.JSON(statusCode, dtos.APIResponse{
 		Code:    code,
 		Success: true,
 		Message: message,

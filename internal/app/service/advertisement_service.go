@@ -2,31 +2,31 @@ package service
 
 import (
 	"errors"
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
 	"gin_me/internal/app/models"
-	"gin_me/internal/app/repository"
+	"gin_me/internal/app/repositories"
 	"gin_me/pkg/utils"
 )
 
 type AdvertisementService interface {
-	GetAllAdvertisements(req *dto.AdvertisementListRequest) ([]models.Advertisement, int64, error)
+	GetAllAdvertisements(req *dtos.AdvertisementListRequest) ([]models.Advertisement, int64, error)
 	GetAdvertisementByID(id uint) (*models.Advertisement, error)
-	CreateAdvertisement(req *dto.CreateAdvertisementRequest) (*models.Advertisement, error)
-	UpdateAdvertisement(id uint, req *dto.UpdateAdvertisementRequest) (*models.Advertisement, error)
+	CreateAdvertisement(req *dtos.CreateAdvertisementRequest) (*models.Advertisement, error)
+	UpdateAdvertisement(id uint, req *dtos.UpdateAdvertisementRequest) (*models.Advertisement, error)
 	DeleteAdvertisement(id uint) error
 }
 
 type advertisementService struct {
-	adRepo repository.AdvertisementRepository
+	adRepo repositories.AdvertisementRepository
 }
 
-func NewAdvertisementService(adRepo repository.AdvertisementRepository) AdvertisementService {
+func NewAdvertisementService(adRepo repositories.AdvertisementRepository) AdvertisementService {
 	return &advertisementService{
 		adRepo: adRepo,
 	}
 }
 
-func (s *advertisementService) GetAllAdvertisements(req *dto.AdvertisementListRequest) ([]models.Advertisement, int64, error) {
+func (s *advertisementService) GetAllAdvertisements(req *dtos.AdvertisementListRequest) ([]models.Advertisement, int64, error) {
 	// Apply default values and validation
 	if req.Page < 1 {
 		req.Page = utils.DefaultPage
@@ -43,7 +43,7 @@ func (s *advertisementService) GetAdvertisementByID(id uint) (*models.Advertisem
 	return s.adRepo.GetAdvertisementByID(id)
 }
 
-func (s *advertisementService) CreateAdvertisement(req *dto.CreateAdvertisementRequest) (*models.Advertisement, error) {
+func (s *advertisementService) CreateAdvertisement(req *dtos.CreateAdvertisementRequest) (*models.Advertisement, error) {
 	advertisement := &models.Advertisement{
 		Name:          req.Name,
 		PicURL:        req.PicURL,
@@ -75,7 +75,7 @@ func (s *advertisementService) CreateAdvertisement(req *dto.CreateAdvertisementR
 	return advertisement, nil
 }
 
-func (s *advertisementService) UpdateAdvertisement(id uint, req *dto.UpdateAdvertisementRequest) (*models.Advertisement, error) {
+func (s *advertisementService) UpdateAdvertisement(id uint, req *dtos.UpdateAdvertisementRequest) (*models.Advertisement, error) {
 	// Check if advertisement exists
 	advertisement, err := s.adRepo.GetAdvertisementByID(id)
 	if err != nil {

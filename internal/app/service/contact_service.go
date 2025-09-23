@@ -2,31 +2,33 @@ package service
 
 import (
 	"errors"
-	"gin_me/internal/app/dto"
+	"gin_me/internal/app/dtos"
+	"gin_me/internal/app/repositories"
+
 	"gin_me/internal/app/models"
-	"gin_me/internal/app/repository"
+
 	"gin_me/pkg/utils"
 )
 
 type ContactService interface {
-	GetAllContacts(req *dto.ContactListRequest) ([]models.Contact, int64, error)
+	GetAllContacts(req *dtos.ContactListRequest) ([]models.Contact, int64, error)
 	GetContactByID(id uint) (*models.Contact, error)
-	CreateContact(req *dto.CreateContactRequest) (*models.Contact, error)
-	UpdateContact(id uint, req *dto.UpdateContactRequest) (*models.Contact, error)
+	CreateContact(req *dtos.CreateContactRequest) (*models.Contact, error)
+	UpdateContact(id uint, req *dtos.UpdateContactRequest) (*models.Contact, error)
 	DeleteContact(id uint) error
 }
 
 type contactService struct {
-	contactRepo repository.ContactRepository
+	contactRepo repositories.ContactRepository
 }
 
-func NewContactService(contactRepo repository.ContactRepository) ContactService {
+func NewContactService(contactRepo repositories.ContactRepository) ContactService {
 	return &contactService{
 		contactRepo: contactRepo,
 	}
 }
 
-func (s *contactService) GetAllContacts(req *dto.ContactListRequest) ([]models.Contact, int64, error) {
+func (s *contactService) GetAllContacts(req *dtos.ContactListRequest) ([]models.Contact, int64, error) {
 	// Apply default values and validation
 	if req.Page < 1 {
 		req.Page = utils.DefaultPage
@@ -42,7 +44,7 @@ func (s *contactService) GetContactByID(id uint) (*models.Contact, error) {
 	return s.contactRepo.GetContactByID(id)
 }
 
-func (s *contactService) CreateContact(req *dto.CreateContactRequest) (*models.Contact, error) {
+func (s *contactService) CreateContact(req *dtos.CreateContactRequest) (*models.Contact, error) {
 	contact := &models.Contact{
 		Name:   req.Name,
 		Link:   req.Link,
@@ -57,7 +59,7 @@ func (s *contactService) CreateContact(req *dto.CreateContactRequest) (*models.C
 	return contact, nil
 }
 
-func (s *contactService) UpdateContact(id uint, req *dto.UpdateContactRequest) (*models.Contact, error) {
+func (s *contactService) UpdateContact(id uint, req *dtos.UpdateContactRequest) (*models.Contact, error) {
 	_, err := s.contactRepo.GetContactByID(id)
 	if err != nil {
 		return nil, errors.New("contact not found")

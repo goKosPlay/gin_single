@@ -22,7 +22,7 @@ func NewBackendHandler(userService service.UserService, dataService service.Home
 
 // GetAllUsers retrieves all users with pagination and filters (admin only)
 func (h *BackendHandler) GetAllUsers(c *gin.Context) {
-	var req dto.UserListRequest
+	var req dtos.UserListRequest
 	if err := c.ShouldBindQuery(&req); err != nil {
 		utils2.BadRequest(c, "Invalid query parameters", err.Error())
 		return
@@ -72,7 +72,7 @@ func (h *BackendHandler) UpdateUser(c *gin.Context) {
 		return
 	}
 
-	var req dto.UpdateUserRequest
+	var req dtos.UpdateUserRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return
@@ -107,7 +107,7 @@ func (h *BackendHandler) DeleteUser(c *gin.Context) {
 
 // CreateUser creates a new user (admin only)
 func (h *BackendHandler) CreateUser(c *gin.Context) {
-	var req dto.RegisterRequest
+	var req dtos.RegisterRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return

@@ -22,7 +22,7 @@ func NewCategoryHandler(categoryService service.CategoryService) *CategoryHandle
 
 // GetAllCategories retrieves all categories with pagination (admin only)
 func (h *CategoryHandler) GetAllCategories(c *gin.Context) {
-	var req dto.CategoryListRequest
+	var req dtos.CategoryListRequest
 	if err := c.ShouldBindQuery(&req); err != nil {
 		utils2.BadRequest(c, "Invalid query parameters", err.Error())
 		return
@@ -65,7 +65,7 @@ func (h *CategoryHandler) GetCategoryByID(c *gin.Context) {
 
 // CreateCategory creates a new category (admin only)
 func (h *CategoryHandler) CreateCategory(c *gin.Context) {
-	var req dto.CreateCategoryRequest
+	var req dtos.CreateCategoryRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return
@@ -89,7 +89,7 @@ func (h *CategoryHandler) UpdateCategory(c *gin.Context) {
 		return
 	}
 
-	var req dto.UpdateCategoryRequest
+	var req dtos.UpdateCategoryRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		utils2.BadRequest(c, "Invalid request data", err.Error())
 		return
