@@ -1,142 +1,142 @@
-# Gin User Management API
+# Gin 用户管理 API
 
-A complete Gin web application with user management, featuring frontend and backend APIs with JWT authentication.
+一个完整的 Gin Web 应用程序，具有用户管理功能，包含前后端 API 和 JWT 认证。
 
-## Features
+## 功能特性
 
-- **User Registration & Authentication** with JWT tokens
-- **Frontend API** for user operations (public routes)
-- **Backend API** for admin operations (protected routes)
-- **Role-based Access Control** (User/Admin)
-- **Password Hashing** with bcrypt
-- **Database Integration** with GORM and MySQL
-- **CORS Support** for cross-origin requests
-- **Environment Configuration** with .env files
-- **Clean Architecture** with repository, service, and handler layers
+- **用户注册与认证**，使用 JWT 令牌
+- **前端 API** 用于用户操作（公开路由）
+- **后端 API** 用于管理员操作（受保护路由）
+- **基于角色的访问控制**（用户/管理员）
+- 使用 bcrypt 进行**密码哈希**
+- 使用 GORM 和 MySQL 进行**数据库集成**
+- 支持**跨域请求 (CORS)**
+- 使用 .env 文件进行**环境配置**
+- **清晰的架构**，包含仓库、服务和处理器层
 
-## Project Structure
+## 项目结构
 
 ```
 gin_me/
-├── config/          # Configuration management
-├── dto/             # Data Transfer Objects
-├── handlers/        # HTTP handlers (controllers)
-├── middleware/      # Custom middleware (auth, cors)
-├── models/          # Database models
-├── repository/      # Data access layer
-├── service/         # Business logic layer
-├── utils/           # Utility functions (database, jwt)
-├── .env             # Environment variables
-├── go.mod           # Go module dependencies
-├── main.go          # Application entry point
-└── README.md        # This file
+├── config/          # 配置管理
+├── dto/             # 数据传输对象
+├── handlers/        # HTTP 处理器（控制器）
+├── middleware/      # 自定义中间件（认证、跨域等）
+├── models/          # 数据库模型
+├── repository/      # 数据访问层
+├── service/         # 业务逻辑层
+├── utils/           # 工具函数（数据库、JWT等）
+├── .env             # 环境变量
+├── go.mod           # Go 模块依赖
+├── main.go          # 应用入口文件
+└── README.md        # 本文档
 ```
 
-## Prerequisites
+## 先决条件
 
-- Go 1.25 or higher
-- MySQL database
+- Go 1.25 或更高版本
+- MySQL 数据库
 - Git
 
-## Installation
+## 安装指南
 
-1. **Clone the repository:**
+1. **克隆仓库:**
    ```bash
    git clone <your-repo-url>
    cd my-service
    ```
 
-2. **Install dependencies:**
+2. **安装依赖:**
    ```bash
    go mod tidy
    ```
 
-3. **Set up MySQL database:**
-   - Create MySQL databases for different environments:
-     - `gin_me_dev` (development)
-     - `gin_me_test` (testing)
-     - `gin_me_production` (production)
-   - Make sure MySQL is running on your system
+3. **设置 MySQL 数据库:**
+   - 为不同环境创建 MySQL 数据库:
+     - `gin_me_dev` (开发环境)
+     - `gin_me_test` (测试环境)
+     - `gin_me_production` (生产环境)
+   - 确保 MySQL 服务正在运行
 
-4. **Configure environment variables:**
+4. **配置环境变量:**
    
-   **For Development:**
+   **开发环境:**
    ```bash
    cp .env.example .env.development
-   # Edit .env.development with your development database credentials
+   # 编辑 .env.development 文件，填写开发环境数据库凭据
    ```
    
-   **For Testing:**
+   **测试环境:**
    ```bash
    cp .env.example .env.testing
-   # Edit .env.testing with your test database credentials
+   # 编辑 .env.testing 文件，填写测试环境数据库凭据
    ```
    
-   **For Production:**
+   **生产环境:**
    ```bash
    cp .env.example .env.production
-   # Edit .env.production with your production database credentials
+   # 编辑 .env.production 文件，填写生产环境数据库凭据
    ```
 
-5. **Run the application:**
+5. **运行应用:**
    
-   **Development mode (default):**
+   **开发模式 (默认):**
    ```bash
    export APP_ENV=development
    go run main.go
    ```
    
-   **Testing mode:**
+   **测试模式:**
    ```bash
    export APP_ENV=testing
    go run main.go
    ```
    
-   **Production mode:**
+   **生产模式:**
    ```bash
    export APP_ENV=production
    go run main.go
    ```
 
-The server will start on `http://localhost:8080`
+服务将启动在 `http://localhost:8080`
 
-## API Endpoints
+## API 接口
 
-### Health Check
-- `GET /health` - Check if server is running
+### 健康检查
+- `GET /health` - 检查服务是否运行
 
-### Frontend API (Public & User Routes)
+### 前端 API (公开及用户路由)
 
-#### Public Routes
-- `POST /api/register` - Register a new user
-- `POST /api/login` - User login
+#### 公开路由
+- `POST /api/register` - 注册新用户
+- `POST /api/login` - 用户登录
 
-#### Protected Routes (Require JWT Token)
-- `GET /api/profile` - Get current user profile
-- `PUT /api/profile` - Update current user profile
-- `POST /api/change-password` - Change current user password
+#### 受保护路由 (需要 JWT 令牌)
+- `GET /api/profile` - 获取当前用户资料
+- `PUT /api/profile` - 更新当前用户资料
+- `POST /api/change-password` - 修改当前用户密码
 
-### Backend API (Admin Routes - Require JWT + Admin Role)
+### 后端 API (管理员路由 - 需要 JWT + 管理员角色)
 
-#### User Management
-- `GET /admin/users` - Get all users (with pagination and filters)
-  - Query parameters:
-    - `page` (int): Page number (default: 1)
-    - `limit` (int): Items per page (default: 10, max: 100)
-    - `search` (string): Search by username or email
-    - `role` (string): Filter by user role
-    - `active` (bool): Filter by active status
-- `GET /admin/users/:id` - Get user by ID
-- `POST /admin/users` - Create new user
-- `PUT /admin/users/:id` - Update user
-- `DELETE /admin/users/:id` - Delete user
+#### 用户管理
+- `GET /admin/users` - 获取所有用户（支持分页和筛选）
+  - 查询参数:
+    - `page` (int): 页码 (默认: 1)
+    - `limit` (int): 每页数量 (默认: 10, 最大: 100)
+    - `search` (string): 按用户名或邮箱搜索
+    - `role` (string): 按角色筛选
+    - `active` (bool): 按激活状态筛选
+- `GET /admin/users/:id` - 根据ID获取用户
+- `POST /admin/users` - 创建新用户
+- `PUT /admin/users/:id` - 更新用户
+- `DELETE /admin/users/:id` - 删除用户
 
-#### Dashboard
-- `GET /admin/dashboard/stats` - Get dashboard statistics
+#### 仪表盘
+- `GET /admin/dashboard/stats` - 获取仪表盘统计信息
 
-## API Usage Examples
+## API 使用示例
 
-### 1. Register a new user
+### 1. 注册新用户
 ```bash
 curl -X POST http://localhost:8080/api/register \
   -H "Content-Type: application/json" \
@@ -147,7 +147,7 @@ curl -X POST http://localhost:8080/api/register \
   }'
 ```
 
-### 2. Login
+### 2. 用户登录
 ```bash
 curl -X POST http://localhost:8080/api/login \
   -H "Content-Type: application/json" \
@@ -157,38 +157,38 @@ curl -X POST http://localhost:8080/api/login \
   }'
 ```
 
-### 3. Get user profile (requires JWT token)
+### 3. 获取用户资料 (需要 JWT 令牌)
 ```bash
 curl -X GET http://localhost:8080/api/profile \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+  -H "Authorization: Bearer 你的JWT令牌"
 ```
 
-### 4. Admin: Get all users with pagination and filters (requires admin JWT token)
+### 4. 管理员: 获取所有用户 (带分页和筛选，需要管理员 JWT 令牌)
 ```bash
-# Basic pagination
+# 基本分页
 curl -X GET "http://localhost:8080/admin/users?page=1&limit=10" \
-  -H "Authorization: Bearer YOUR_ADMIN_JWT_TOKEN"
+  -H "Authorization: Bearer 你的管理员JWT令牌"
 
-# Search users by username or email
+# 按用户名或邮箱搜索
 curl -X GET "http://localhost:8080/admin/users?page=1&limit=10&search=john" \
-  -H "Authorization: Bearer YOUR_ADMIN_JWT_TOKEN"
+  -H "Authorization: Bearer 你的管理员JWT令牌"
 
-# Filter by role
+# 按角色筛选
 curl -X GET "http://localhost:8080/admin/users?page=1&limit=10&role=admin" \
-  -H "Authorization: Bearer YOUR_ADMIN_JWT_TOKEN"
+  -H "Authorization: Bearer 你的管理员JWT令牌"
 
-# Filter by active status
+# 按激活状态筛选
 curl -X GET "http://localhost:8080/admin/users?page=1&limit=10&active=true" \
-  -H "Authorization: Bearer YOUR_ADMIN_JWT_TOKEN"
+  -H "Authorization: Bearer 你的管理员JWT令牌"
 
-# Combined filters
+# 组合筛选条件
 curl -X GET "http://localhost:8080/admin/users?page=1&limit=5&search=john&role=user&active=true" \
-  -H "Authorization: Bearer YOUR_ADMIN_JWT_TOKEN"
+  -H "Authorization: Bearer 你的管理员JWT令牌"
 ```
 
-## Request/Response Examples
+## 请求/响应示例
 
-### Registration Request
+### 注册请求
 ```json
 {
   "username": "john_doe",
@@ -197,7 +197,7 @@ curl -X GET "http://localhost:8080/admin/users?page=1&limit=5&search=john&role=u
 }
 ```
 
-### Registration Response
+### 注册响应
 ```json
 {
   "code": 201,
